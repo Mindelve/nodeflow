@@ -42,6 +42,7 @@ final class FlowTheme {
     this.handleSize = _Defaults.handleSize,
     this.branchHandleSize = _Defaults.branchHandleSize,
     this.minimapRadius = _Defaults.minimapRadius,
+    this.dashedEdges = true,
   });
 
   /// The dark default palette. Identical to a bare `FlowTheme()`; provided as
@@ -129,6 +130,10 @@ final class FlowTheme {
   /// Corner radius of the minimap's glass panel, in logical pixels.
   final double minimapRadius;
 
+  /// Whether edges are painted dashed. When `false` they are solid lines and
+  /// the flowing-dash animation has no visible effect.
+  final bool dashedEdges;
+
   /// A copy of this palette with the given fields replaced.
   FlowTheme copyWith({
     Color? background,
@@ -151,6 +156,7 @@ final class FlowTheme {
     double? handleSize,
     double? branchHandleSize,
     double? minimapRadius,
+    bool? dashedEdges,
   }) {
     return FlowTheme(
       background: background ?? this.background,
@@ -173,6 +179,7 @@ final class FlowTheme {
       handleSize: handleSize ?? this.handleSize,
       branchHandleSize: branchHandleSize ?? this.branchHandleSize,
       minimapRadius: minimapRadius ?? this.minimapRadius,
+      dashedEdges: dashedEdges ?? this.dashedEdges,
     );
   }
 
@@ -214,6 +221,7 @@ final class FlowTheme {
       handleSize: lerpDouble(a.handleSize, b.handleSize, t)!,
       branchHandleSize: lerpDouble(a.branchHandleSize, b.branchHandleSize, t)!,
       minimapRadius: lerpDouble(a.minimapRadius, b.minimapRadius, t)!,
+      dashedEdges: t < 0.5 ? a.dashedEdges : b.dashedEdges,
     );
   }
 
@@ -238,6 +246,7 @@ final class FlowTheme {
     handleSize,
     branchHandleSize,
     minimapRadius,
+    dashedEdges,
   ];
 
   @override

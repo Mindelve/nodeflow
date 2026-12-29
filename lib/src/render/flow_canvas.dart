@@ -40,6 +40,7 @@ class NodeFlow<T, E> extends StatefulWidget {
     this.minimap = true,
     this.minimapMargin = const EdgeInsets.only(right: 12, bottom: 12),
     this.snapGuides = true,
+    this.connectable = true,
     this.onConnect,
     this.isValidConnection,
     this.onNodeTap,
@@ -87,6 +88,11 @@ class NodeFlow<T, E> extends StatefulWidget {
   /// Whether node drags detect alignment against other nodes, softly snapping
   /// and painting dashed guide lines. Defaults to `true`.
   final bool snapGuides;
+
+  /// Whether ports respond to the pointer. When `false` they are still painted
+  /// but no connection can be dragged from them. Combine it with
+  /// [FlowNode.locked] for a read-only canvas.
+  final bool connectable;
 
   /// Called when a drag-to-connect gesture drops on a compatible target port
   /// with a normalized [FlowConnectionRequest]. The canvas never mutates the
@@ -645,6 +651,7 @@ class _NodeFlowState<T, E> extends State<NodeFlow<T, E>>
                         controller: _controller,
                         theme: theme,
                         nodeBuilder: widget.nodeBuilder,
+                        connectable: widget.connectable,
                         onNodeTap: widget.onNodeTap,
                         onNodeDoubleTap: widget.onNodeDoubleTap,
                         onNodeContextMenu: widget.onNodeContextMenu,
@@ -749,6 +756,7 @@ class _NodeLayer<T, E> extends StatelessWidget {
     required this.controller,
     required this.theme,
     required this.nodeBuilder,
+    required this.connectable,
     required this.onPortPointerDown,
     required this.onPortDragStart,
     required this.onPortDragUpdate,
@@ -763,6 +771,7 @@ class _NodeLayer<T, E> extends StatelessWidget {
   final FlowController<T, E> controller;
   final FlowTheme theme;
   final Widget Function(BuildContext context, FlowNode<T> node) nodeBuilder;
+  final bool connectable;
   final void Function(FlowPortAnchor? anchor)? onPortHover;
   final ValueChanged<FlowNode<T>>? onNodeTap;
   final ValueChanged<FlowNode<T>>? onNodeDoubleTap;
@@ -790,6 +799,7 @@ class _NodeLayer<T, E> extends StatelessWidget {
                 node: node,
                 controller: controller,
                 theme: theme,
+                connectable: connectable,
                 onPortHover: onPortHover,
                 onNodeTap: onNodeTap,
                 onNodeDoubleTap: onNodeDoubleTap,

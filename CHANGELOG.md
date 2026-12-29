@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added `NodeFlow.connectable`: `false` paints the ports without letting the
+  user drag connections from them (read-only canvases).
+- Added `FlowTheme.dashedEdges`: `false` paints edges as solid lines.
 - Wire selection now follows the curve more closely. The canvas skips
   off-screen wires and keeps the existing dashed appearance.
 - Small mouse movements now count as node clicks, including Shift-clicks.

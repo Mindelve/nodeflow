@@ -163,7 +163,11 @@ class EdgesPainter<T, E> extends CustomPainter {
       ..color = stroke.color
       ..strokeWidth = stroke.width;
 
-    paintFlowingDash(canvas, path, paint, phase: phase);
+    if (theme.dashedEdges) {
+      paintFlowingDash(canvas, path, paint, phase: phase);
+    } else {
+      canvas.drawPath(path, paint);
+    }
 
     if (edge.dangling) {
       paintDanglingBadge(canvas, path, theme.warning);

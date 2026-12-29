@@ -42,6 +42,7 @@ class NodeContainer<T, E> extends StatefulWidget {
     required this.onPortDragUpdate,
     required this.onPortDragEnd,
     required this.onPortDragCancel,
+    this.connectable = true,
     this.onPortHover,
     this.onNodeTap,
     this.onNodeDoubleTap,
@@ -54,6 +55,9 @@ class NodeContainer<T, E> extends StatefulWidget {
 
   /// The app-built visual for this node (fixed width, intrinsic height).
   final Widget child;
+
+  /// Whether the port handles respond to the pointer.
+  final bool connectable;
 
   /// Reports port hover/exit to the app so it can render hover cards.
   final void Function(FlowPortAnchor? anchor)? onPortHover;
@@ -219,26 +223,29 @@ class _NodeContainerState<T, E> extends State<NodeContainer<T, E>> {
       key: ValueKey<String>('port-${node.id}-${port.id}'),
       left: localX - size / 2,
       top: localY - size / 2,
-      child: Listener(
-        onPointerDown: widget.onPortPointerDown,
-        child: ValueListenableBuilder<PendingConnection?>(
-          valueListenable: controller.pendingConnection,
-          builder: (context, pending, _) {
-            final highlighted =
-                pending != null &&
-                pending.targetNodeId == node.id &&
-                pending.targetPort?.id == port.id;
-            return PortHandle(
-              port: port,
-              theme: theme,
-              highlighted: highlighted,
-              onHoverChanged: (entered) => _reportHover(port, size, entered),
-              onDragStart: (g) => onPortDragStart(node.id, port, g),
-              onDragUpdate: onPortDragUpdate,
-              onDragEnd: onPortDragEnd,
-              onDragCancel: onPortDragCancel,
-            );
-          },
+      child: IgnorePointer(
+        ignoring: !widget.connectable,
+        child: Listener(
+          onPointerDown: widget.onPortPointerDown,
+          child: ValueListenableBuilder<PendingConnection?>(
+            valueListenable: controller.pendingConnection,
+            builder: (context, pending, _) {
+              final highlighted =
+                  pending != null &&
+                  pending.targetNodeId == node.id &&
+                  pending.targetPort?.id == port.id;
+              return PortHandle(
+                port: port,
+                theme: theme,
+                highlighted: highlighted,
+                onHoverChanged: (entered) => _reportHover(port, size, entered),
+                onDragStart: (g) => onPortDragStart(node.id, port, g),
+                onDragUpdate: onPortDragUpdate,
+                onDragEnd: onPortDragEnd,
+                onDragCancel: onPortDragCancel,
+              );
+            },
+          ),
         ),
       ),
     );
